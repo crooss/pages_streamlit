@@ -432,7 +432,7 @@ def mpy_UGLIH(rho,ph):
 
 #%%
 def Modelado_mitigación_UHLIG(rho, ph, pot_off):
-    pot_off=-0.500 if pot_off<-0.5 else pot_off
+    pot_off=-0.500 if pot_off>-0.5 else pot_off
     ph if ph != 7 else ph+.00001  # Asegurar que el pH no sea menor a 3
     if ph>14.0:
         print("El pH no puede ser mayor a 14")
@@ -509,7 +509,7 @@ def Modelado_mitigación_UHLIG(rho, ph, pot_off):
     print(f"mpy_uhlig={mpy_uhlig}, mpy_en_850={mpy_en_850}, asyntotic={asyntotic}")
 
     A,B, Mitigated, mpy_en_850=Mitigate(mpy_uhlig,mpy_en_850,asyntotic, pot_off)
-    print(f"mpy_uhlig={mpy_uhlig}, mpy_en_850={mpy_en_850}, asyntotic={asyntotic}")
+    # print(f"mpy_uhlig={mpy_uhlig}, mpy_en_850={mpy_en_850}, asyntotic={asyntotic}")
 
     x_data = np.array([mpy_uhlig, mpy_en_850])
     y_data = np.array([-0.500, -0.85])
