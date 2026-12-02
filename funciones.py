@@ -2,7 +2,7 @@ import math
 import numpy as np
 
 from scipy.interpolate import RegularGridInterpolator
-from scipy.interpolate import RegularGridInterpolator
+
 
 import matplotlib
 import matplotlib.pyplot as plt
@@ -509,7 +509,7 @@ def Modelado_mitigación_UHLIG(rho, ph, pot_off):
     print(f"mpy_uhlig={mpy_uhlig}, mpy_en_850={mpy_en_850}, asyntotic={asyntotic}")
 
     A,B, Mitigated, mpy_en_850=Mitigate(mpy_uhlig,mpy_en_850,asyntotic, pot_off)
-    # print(f"mpy_uhlig={mpy_uhlig}, mpy_en_850={mpy_en_850}, asyntotic={asyntotic}")
+    print(f"mpy_uhlig={mpy_uhlig}, mpy_en_850={mpy_en_850}, asyntotic={asyntotic}")
 
     x_data = np.array([mpy_uhlig, mpy_en_850])
     y_data = np.array([-0.500, -0.85])
